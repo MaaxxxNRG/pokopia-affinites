@@ -4,6 +4,12 @@ Web app pour trouver les colocataires et les meubles qui plaisent à tout un foy
 
 En ligne : https://maaxxxnrg.github.io/pokopia-affinites/
 
+## Version 3.0
+
+- **Nouveau design** « atelier » : papier mastic, filets d'encre, Jost et Karla, aplats bleu, vermillon et jaune. Les onglets deviennent un index numéroté.
+- **Onglet Thèmes** : les 48 thèmes de meubles rangés comme un casier. Ouvrir un tiroir montre tous ses meubles (effet, ambiance créée, habitants du foyer contents) ; plusieurs tiroirs ouverts se croisent (« au moins un thème » ou « tous à la fois »). Filtres par effet, ambiance et nom, et la liste des Pokémon qui aiment le thème.
+- Les données enregistrées sur l'appareil (foyer, villes, habitats construits) sont conservées.
+
 ## Version 2.1.1
 
 - Les cartes de Mes Pokémon, les compteurs et les étiquettes de ville prennent un décor et une couleur propres à chaque ville.

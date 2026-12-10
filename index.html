@@ -1112,27 +1112,27 @@ document.addEventListener('click', e => {
 /* ---- fin thèmes ---- */
 
 /* ---- catalogue ---- */
-const GETN = ['Fabrication', 'Kit de construction', 'Boutique', 'Trouvé sur place', 'Île des Rêves', 'Troc (plumes, reliques)', 'Expertise de relique', 'Dans la terre', 'Échange au Centre Pokémon', 'Autre'];
+const GETN = ['Fabrication', 'Kit de construction', 'Boutique', 'Trouvé sur place', 'Île des Rêves', 'Troc (plumes, reliques)', 'Expertise de relique', 'Terre scintillante', 'Échange au Centre Pokémon', 'Autre'];
 const GZ = { WW: 'Terrassec', BB: 'Grisemer', RR: 'Collinangle', SS: 'Flotîles-Millefeux', PT: 'Ville-Nouvelle', BA: 'Fonds-Bulleux', CI: 'Île-Nuage', DI: 'Îles des Rêves' };
 const GD = { Pikachu: 'Pikachu', Eevee: 'Évoli', Clefairy: 'Mélofée', Arcanine: 'Arcanin', Dragonite: 'Dracolosse', Starmie: 'Staross', Butterfree: 'Papilusion' };
 const parseGet = s => {
   const g = Array.from({ length: GETN.length }, () => []);
   (s || '').split(';').filter(Boolean).forEach(c => {
     const [k, v] = c.includes(':') ? [c.slice(0, c.indexOf(':')), c.slice(c.indexOf(':') + 1)] : [c, ''];
-    if (k === 'CR') g[0].push('à l\'établi, avec la recette');
+    if (k === 'CR') g[0].push('');
     else if (k === 'K') g[1].push(v);
     else if (k === 'SH') g[2].push(GZ[v.slice(0, 2)] + ' niv. ' + v.slice(2));
     else if (k === 'O' || k === 'N') g[3].push(GZ[v] || v);
     else if (k === 'DI') g[4].push(v ? 'poupée ' + (GD[v] || v) : 'au hasard');
     else if (k === 'TG') g[5].push('avec Mordudor ou Gromago');
     else if (k === 'AR') g[6].push('relique perdue, à faire expertiser');
-    else if (k === 'GT') g[7].push('sol scintillant');
+    else if (k === 'GT') g[7].push('');
     else if (k === 'TR') g[7].push('trésor enfoui, ' + (GZ[v] || v));
     else if (k === 'PCX') g[8].push('événement');
     else if (k === 'VM') g[9].push('distributeur automatique');
     else if (k === 'X') g[9].push(v);
   });
-  return g.map(a => [...new Set(a)]);
+  return g.map(a => [...new Set(a)].filter((x, i, l) => x || l.length === 1));
 };
 const OGET = DATA.get.map(parseGet);
 const catNames = OBJS.map(o => norm(o[0]));
@@ -1151,7 +1151,7 @@ function renderCat() {
   $('catcount').textContent = OBJS.length + ' meubles';
   $('clist').innerHTML = list.length ? list.slice(0, catShown).map(i => {
     const g = OGET[i], ep = /(^|;)EP(;|$)/.test(DATA.get[i]);
-    const rows = g.map((d, k) => d.length ? `<div class="get"><span class="gt g${k}">${GETN[k]}</span><span class="gd">${esc(d.join(', '))}</span></div>` : '').join('');
+    const rows = g.map((d, k) => d.length ? `<div class="get"><span class="gt g${k}">${GETN[k]}</span><span class="gd">${esc(d.filter(Boolean).join(', '))}</span></div>` : '').join('');
     return `<li class="citem">${ftile(i)}<div style="min-width:0"><div class="fn">${esc(OBJS[i][0])}</div><div class="tags">${effTag(i)}${ep ? '<span class="ep">Pass d\'extension</span>' : ''}</div><div class="gets">${rows || '<span class="hint">Méthode pas encore connue.</span>'}</div></div></li>`;
   }).join('') : '<li class="empty">Aucun meuble ne correspond. Retire un filtre.</li>';
   $('catmore').hidden = catShown >= list.length;

@@ -1112,7 +1112,7 @@ document.addEventListener('click', e => {
 /* ---- fin thèmes ---- */
 
 /* ---- catalogue ---- */
-const GETN = ['Fabrication', 'Kit de construction', 'Boutique', 'Trouvé sur place', 'Île des Rêves', 'Troc (plumes, reliques)', 'Expertise de relique', 'Terre scintillante', 'Échange au Centre Pokémon', 'Autre'];
+const GETN = ['Fabrication', 'Kit de construction', 'Boutique', 'Trouvé sur place', 'Île des Rêves', 'Troc', 'Expertise de relique', 'Terre scintillante', 'Échange au Centre Pokémon', 'Autre'];
 const GZ = { WW: 'Terrassec', BB: 'Grisemer', RR: 'Collinangle', SS: 'Flotîles-Millefeux', PT: 'Ville-Nouvelle', BA: 'Fonds-Bulleux', CI: 'Île-Nuage', DI: 'Îles des Rêves' };
 const GD = { Pikachu: 'Pikachu', Eevee: 'Évoli', Clefairy: 'Mélofée', Arcanine: 'Arcanin', Dragonite: 'Dracolosse', Starmie: 'Staross', Butterfree: 'Papilusion' };
 const parseGet = s => {
@@ -1124,7 +1124,7 @@ const parseGet = s => {
     else if (k === 'SH') g[2].push(GZ[v.slice(0, 2)] + ' niv. ' + v.slice(2));
     else if (k === 'O' || k === 'N') g[3].push(GZ[v] || v);
     else if (k === 'DI') g[4].push(v ? 'poupée ' + (GD[v] || v) : 'au hasard');
-    else if (k === 'TG') g[5].push('avec Mordudor ou Gromago');
+    else if (k === 'TG') g[5].push('');
     else if (k === 'AR') g[6].push('relique perdue, à faire expertiser');
     else if (k === 'GT') g[7].push('');
     else if (k === 'TR') g[7].push('trésor enfoui, ' + (GZ[v] || v));

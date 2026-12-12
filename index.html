@@ -18,10 +18,10 @@
 :root {
   --paper: #eef8e6; --well: #e6f2dc; --surface: #ffffff; --ink: #1d3557; --muted: #546884;
   --rule: #b9d1ad; --hair: #dbe9d2; --lift: #cfe2c3; --shadow: rgba(40, 90, 40, .14);
-  --blue: #2f86e0; --blue-ink: #ffffff; --red: #ff8a65; --red-ink: #3a1205; --yellow: #ffc93c; --yellow-ink: #3d2c00;
+  --blue: #2270c8; --blue-ink: #ffffff; --red: #ff8a65; --red-ink: #3a1205; --yellow: #ffc93c; --yellow-ink: #3d2c00;
   --grass: #5cc36b; --grass-ink: #0f3416; --berry: #ff7aa8; --berry-ink: #3d0a1f; --berry-soft: #ffe1ec; --lilac: #a98bff; --lilac-ink: #1e0f4a; --lilac-soft: #ece6ff;
   --blue-soft: #dcefff; --red-soft: #ffe6dc; --yellow-soft: #fff2c7; --grass-soft: #ddf4d8;
-  --sky-a: #8fd0ff; --sky-b: #dcf2ff; --cloud: #ffffff; --turf: #79cf63; --turf-dk: #5cb24a; --title: #16365e; --sub: #2f5a86;
+  --sky-a: #8fd0ff; --sky-b: #dcf2ff; --cloud: #ffffff; --turf: #79cf63; --turf-dk: #5cb24a; --title: #16365e; --sub: #24507a;
   --av-s: 85%; --av-l: 90%;
   --e0-bg: #ffe27a; --e0-ink: #5a4300; --e1-bg: #4a4570; --e1-ink: #ece8ff; --e2-bg: #ff9a76; --e2-ink: #4a1505;
   --e3-bg: #c4e2ff; --e3-ink: #12306e; --e4-bg: #a3e6d6; --e4-ink: #0c4a3f; --e5-bg: #f0d6a0; --e5-ink: #4a3410;
@@ -34,6 +34,7 @@
   --sec: var(--blue); --sec-ink: var(--blue-ink); --sec-soft: var(--blue-soft);
   --accent: var(--blue); --accent-ink: var(--blue-ink); --soft: var(--blue-soft); --hl: var(--yellow); --hl-ink: var(--yellow-ink);
   --bg: var(--well); --line: var(--hair);
+  --ck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #111a2c; --well: #18233a; --surface: #1e2a45; --ink: #eef3ff; --muted: #a8b4d4;
@@ -79,6 +80,10 @@ h2 { font-size: 21px; line-height: 1.1; }
 h3 { font-size: 18px; line-height: 1.15; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+html { accent-color: var(--blue); caret-color: var(--blue); scrollbar-color: var(--rule) transparent; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--yellow); color: var(--yellow-ink); }
+::placeholder { color: var(--muted); opacity: 1; }
+a { color: inherit; text-decoration-color: var(--sec); text-underline-offset: 3px; }
 #view-coloc { --sec: var(--red); --sec-ink: var(--red-ink); --sec-soft: var(--red-soft); }
 #view-hab { --sec: var(--grass); --sec-ink: var(--grass-ink); --sec-soft: var(--grass-soft); }
 #view-mon { --sec: var(--blue); --sec-ink: var(--blue-ink); --sec-soft: var(--blue-soft); }
@@ -90,8 +95,8 @@ button, input, select { font: inherit; color: inherit; }
 .cloud { position: absolute; display: block; height: 26px; border-radius: 26px; background: var(--cloud); opacity: .9; }
 .cloud::before { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%; background: inherit; left: 14px; top: -16px; }
 .cloud::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: inherit; left: 40px; top: -10px; }
-.cloud.c1 { width: 92px; right: 18%; top: 30px; }
-.cloud.c2 { width: 70px; right: 4%; top: 64px; opacity: .75; transform: scale(.8); }
+.cloud.c1 { width: 92px; right: 30%; top: 30px; }
+.cloud.c2 { width: 70px; right: 21%; top: 78px; opacity: .75; transform: scale(.8); }
 .cloud.c3 { width: 60px; left: 46%; top: 12px; opacity: .6; transform: scale(.7); }
 .stars { position: absolute; inset: 0; opacity: 0; background-image: radial-gradient(circle, #fff 1.2px, transparent 1.6px), radial-gradient(circle, #fff .8px, transparent 1.2px); background-size: 97px 61px, 53px 41px; background-position: 10px 8px, 31px 22px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stars { opacity: .8; } :root:not([data-theme="light"]) .cloud { opacity: .1; } }
@@ -103,29 +108,27 @@ button, input, select { font: inherit; color: inherit; }
 .mast-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: center; }
 .mast h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: .95; color: var(--title); }
 .lead { margin: 6px 0 0; color: var(--sub); max-width: 58ch; font-weight: 700; }
-.mast .side-actions { display: grid; gap: 8px; justify-items: end; }
+.mast .side-actions { display: flex; align-items: center; gap: 10px; }
+.mast-tx { min-width: 0; }
 .ver { font-family: var(--f-display); font-weight: 800; font-size: 14px; padding: 1px 10px; border-radius: 999px; background: var(--yellow); color: var(--yellow-ink); }
-.btn.themebtn { background: var(--surface); border-color: transparent; color: var(--ink); }
-.btn.themebtn { display: inline-flex; align-items: center; gap: 7px; }
+.btn.themebtn { background: var(--surface); border-color: transparent; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; min-height: 40px; }
 .btn.themebtn .ic { display: inline-grid; place-items: center; }
-@media (max-width: 640px) { .mast { padding: 18px 16px 38px; } .cloud.c1 { right: 30%; } .cloud.c3 { display: none; } }
+@media (max-width: 640px) { .mast { padding: 18px 16px 38px; } .mast-in { grid-template-columns: minmax(0, 1fr); } .mast .side-actions { justify-content: space-between; } .cloud.c1 { right: auto; left: 34%; top: auto; bottom: 52px; transform: scale(.7); } .cloud.c2, .cloud.c3 { display: none; } }
 
 /* Onglets : une couleur par section */
-.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.tabs button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 14px 13px; min-width: 0; border-radius: 18px; background: var(--surface); box-shadow: inset 0 -5px 0 var(--tc), 0 3px 0 var(--lift); --tc: var(--blue); --tci: var(--blue-ink); }
+.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tabs button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: center; gap: 2px; padding: 11px 16px 15px; min-width: 0; min-height: 64px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 -5px 0 var(--tc), 0 3px 0 var(--lift); --tc: var(--blue); --tci: var(--blue-ink); }
 .tabs button[data-tab="coloc"] { --tc: var(--red); --tci: var(--red-ink); }
 .tabs button[data-tab="hab"] { --tc: var(--grass); --tci: var(--grass-ink); }
 .tabs button[data-tab="mon"] { --tc: var(--blue); --tci: var(--blue-ink); }
 .tabs button[data-tab="theme"] { --tc: var(--yellow); --tci: var(--yellow-ink); }
-.tabs .no { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tc); color: var(--tci); font-family: var(--f-display); font-weight: 800; font-size: 15px; }
 .tabs .tl { font-family: var(--f-display); font-weight: 800; font-size: 18px; line-height: 1.1; overflow-wrap: anywhere; }
 .tabs .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tabs button:hover { background: var(--well); }
 .tabs button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .tabs button[aria-selected="true"] { background: var(--tc); color: var(--tci); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .14), 0 3px 0 var(--lift); }
-.tabs button[aria-selected="true"] .no { background: var(--surface); color: var(--ink); }
 .tabs button[aria-selected="true"] .count { color: inherit; opacity: .85; }
-@media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button { padding: 9px 10px 12px; } .tabs .no { width: 28px; height: 28px; font-size: 13px; } .tabs .tl { font-size: 16px; } .tabs .count { font-size: 12px; } }
+@media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button { padding: 9px 12px 13px; min-height: 56px; } .tabs .tl { font-size: 16px; } .tabs .count { font-size: 12px; } }
 @media (max-width: 560px) { .event p { font-size: 14px; } .lead { font-size: 15px; } }
 
 /* Mise en page */
@@ -169,7 +172,8 @@ label.lbl, .lbl { font-size: 14px; font-weight: 800; color: var(--ink); }
 .mini { font-size: 13px; font-weight: 800; cursor: pointer; border-radius: 999px; padding: 3px 10px; border: 2px solid var(--hair); background: var(--surface); color: var(--ink); white-space: nowrap; }
 .mini:hover { border-color: var(--rule); }
 .mini.on { background: var(--sec); color: var(--sec-ink); border-color: var(--sec); }
-.x { all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); font-size: 20px; }
+.x { all: unset; cursor: pointer; width: 40px; height: 40px; margin: -4px -6px 0 0; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+.x:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; }
 .x:hover { background: var(--red-soft); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 .chip { font-size: 13px; padding: 1px 10px; border-radius: 999px; background: var(--well); color: var(--ink); white-space: nowrap; }
@@ -185,6 +189,8 @@ button.chip:hover { box-shadow: 0 0 0 2px var(--rule); }
 .efilter button[aria-pressed="true"] { border-color: var(--sec); background: var(--sec); color: var(--sec-ink); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); }
 .efilter button:disabled { opacity: .45; cursor: not-allowed; }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.fgroup { display: grid; gap: 8px; }
+.maincol { display: grid; gap: 18px; min-width: 0; }
 
 /* Étiquettes */
 .eff, .env, .rar, .cond, .zone, .spec, .town, .miss { font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; vertical-align: 1px; }
@@ -259,7 +265,7 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 .hlink { font-size: 13px; font-weight: 700; cursor: pointer; padding: 1px 10px; border-radius: 999px; border: 2px solid var(--hair); background: var(--surface); color: var(--ink); text-align: left; }
 .hlink:hover { border-color: var(--grass); }
 .hlink.done { border-color: var(--grass); background: var(--grass-soft); }
-.hlink.done::before { content: "✓ "; }
+.hlink.done::before { content: ""; display: inline-block; width: .85em; height: .85em; margin-right: 4px; vertical-align: -1px; background: currentColor; -webkit-mask: var(--ck) center / contain no-repeat; mask: var(--ck) center / contain no-repeat; }
 .habs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .hab { background: var(--surface); border-radius: 22px; padding: 14px; display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: start; scroll-margin-top: 16px; box-shadow: 0 0 0 2px var(--hair); }
 .hab.isbuilt { box-shadow: 0 0 0 3px var(--grass); background: linear-gradient(var(--grass-soft), var(--surface) 70%); }
@@ -303,7 +309,7 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 .tcard[aria-pressed="true"] { background: var(--blue); color: var(--blue-ink); }
 .mons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 .mon { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 18px; background: var(--well); }
-.mon.has { background: var(--surface); box-shadow: inset 6px 0 0 var(--tc, var(--blue)), 0 0 0 2px var(--hair); padding-left: 14px; }
+.mon.has { background: var(--surface); box-shadow: inset 0 0 0 2px var(--tc, var(--blue)); }
 .mon .sub { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
 
 /* Événement et nouveautés : bannière soleil à bord en vague */
@@ -311,7 +317,7 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 .event::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: radial-gradient(circle at 12px 0, var(--yellow) 12px, transparent 13px) repeat-x; background-size: 24px 12px; }
 .event h2 { color: var(--yellow-ink); font-size: 20px; }
 .event .num, .event p { color: var(--yellow-ink); }
-.event p { margin: 0; font-size: 15px; }
+.event p { margin: 0; font-size: 15px; max-width: 75ch; }
 .event .etop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
 .event .epk { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .event .epk button:not(.btn) { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px 2px 2px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 rgba(0, 0, 0, .14); }
@@ -327,16 +333,15 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 
 /* Thèmes : le casier */
 .cabinet { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.drawer { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: auto auto 1fr auto; gap: 2px; min-height: 104px; padding: 22px 12px 10px; border-radius: 18px; background: var(--well); min-width: 0; position: relative; box-shadow: 0 3px 0 var(--lift); }
+.drawer { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: auto 1fr auto; gap: 4px; min-height: 96px; padding: 22px 12px 10px; border-radius: 18px; background: var(--well); min-width: 0; position: relative; box-shadow: 0 3px 0 var(--lift); }
 .drawer > * { min-width: 0; }
-.drawer .dn { overflow-wrap: anywhere; font-family: var(--f-display); font-weight: 800; font-size: 16px; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }
+.drawer .dn::first-letter { text-transform: uppercase; }
+.drawer .dn { font-family: var(--f-display); font-weight: 800; font-size: 16px; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }
 .drawer .dc { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .drawer .df { justify-self: start; font-size: 12px; font-weight: 800; padding: 0 8px; border-radius: 999px; background: var(--red-soft); color: var(--ink); }
 .drawer:hover { background: var(--yellow-soft); }
 .drawer:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .drawer::after { content: ""; position: absolute; left: 50%; top: 9px; width: 28px; height: 6px; margin-left: -14px; border-radius: 6px; background: var(--rule); }
-.drawer .dk { font-size: 12px; color: var(--muted); line-height: 1; }
-.drawer[aria-pressed="true"] .dk { color: var(--yellow-ink); opacity: .85; }
 #view-theme .side { position: static; }
 .drawer[aria-pressed="true"] { background: var(--yellow); color: var(--yellow-ink); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12), 0 3px 0 var(--lift); }
 .drawer[aria-pressed="true"] .dc { color: var(--yellow-ink); opacity: .85; }
@@ -347,7 +352,7 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 .thsel { display: flex; flex-wrap: wrap; gap: 6px; }
 .thsel button { cursor: pointer; font-weight: 800; font-size: 14px; padding: 3px 12px; border-radius: 999px; border: 0; background: var(--yellow); color: var(--yellow-ink); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); }
 .thsel button:hover { background: var(--red); color: var(--red-ink); }
-.thsel button span { margin-left: 6px; }
+.thsel button { display: inline-flex; align-items: center; gap: 6px; }
 .fgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
 .fcard { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 10px; background: var(--well); border-radius: 18px; align-items: start; }
 .fcard.all { background: var(--yellow-soft); box-shadow: inset 0 0 0 2px var(--yellow); }
@@ -369,9 +374,6 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 /* Catalogue */
 #view-cat { --sec: var(--berry); --sec-ink: var(--berry-ink); --sec-soft: var(--berry-soft); }
 .tabs button[data-tab="cat"] { --tc: var(--berry); --tci: var(--berry-ink); }
-.tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 860px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button[data-tab="cat"] { grid-column: span 2; } }
 .clist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 .citem { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px; background: var(--well); border-radius: 18px; align-items: start; }
 .citem .tile { width: 56px; height: 56px; border-radius: 14px; background: var(--surface); }
@@ -389,9 +391,8 @@ details summary { cursor: pointer; font-weight: 800; color: var(--ink); text-dec
 /* Accessoires */
 #view-acc { --sec: var(--lilac); --sec-ink: var(--lilac-ink); --sec-soft: var(--lilac-soft); }
 .tabs button[data-tab="acc"] { --tc: var(--lilac); --tci: var(--lilac-ink); }
-.tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button[data-tab="cat"] { grid-column: auto; } }
+@media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .slot { font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--lilac-soft); color: var(--ink); white-space: nowrap; }
 .aen { font-size: 12px; color: var(--muted); }
 
@@ -413,22 +414,22 @@ footer { color: var(--muted); font-size: 13px; border-top: 2px dashed var(--rule
   <header class="mast">
     <div class="sky" aria-hidden="true"><span class="stars"></span><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
     <div class="mast-in">
-      <div style="min-width:0">
+      <div class="mast-tx">
         <h1>Affinités Pokopia</h1>
         <p class="lead">Les bons colocataires, les meubles qui plaisent à tous, les habitats à construire.</p>
       </div>
-      <div class="side-actions"><span class="ver">4.0</span><button class="btn themebtn" id="theme" type="button"></button></div>
+      <div class="side-actions"><span class="ver">4.1</span><button class="btn themebtn" id="theme" type="button"></button></div>
     </div>
     <div class="grass" aria-hidden="true"></div>
   </header>
   <section class="event" id="event" aria-labelledby="h-event" hidden></section>
   <div class="tabs" role="tablist" aria-label="Sections">
-    <button type="button" role="tab" id="tab-coloc" aria-controls="view-coloc" data-tab="coloc"><span class="no">01</span><span class="tl">Colocation</span><span class="count" id="foycount"></span></button>
-    <button type="button" role="tab" id="tab-hab" aria-controls="view-hab" data-tab="hab"><span class="no">02</span><span class="tl">Habitadex</span><span class="count" id="habcount"></span></button>
-    <button type="button" role="tab" id="tab-mon" aria-controls="view-mon" data-tab="mon"><span class="no">03</span><span class="tl">Mes Pokémon</span><span class="count" id="moncount"></span></button>
-    <button type="button" role="tab" id="tab-theme" aria-controls="view-theme" data-tab="theme"><span class="no">04</span><span class="tl">Thèmes</span><span class="count" id="thcount"></span></button>
-    <button type="button" role="tab" id="tab-cat" aria-controls="view-cat" data-tab="cat"><span class="no">05</span><span class="tl">Catalogue</span><span class="count" id="catcount"></span></button>
-    <button type="button" role="tab" id="tab-acc" aria-controls="view-acc" data-tab="acc"><span class="no">06</span><span class="tl">Accessoires</span><span class="count" id="acccount"></span></button>
+    <button type="button" role="tab" id="tab-coloc" aria-controls="view-coloc" data-tab="coloc"><span class="tl">Colocation</span><span class="count" id="foycount"></span></button>
+    <button type="button" role="tab" id="tab-hab" aria-controls="view-hab" data-tab="hab"><span class="tl">Habitadex</span><span class="count" id="habcount"></span></button>
+    <button type="button" role="tab" id="tab-mon" aria-controls="view-mon" data-tab="mon"><span class="tl">Mes Pokémon</span><span class="count" id="moncount"></span></button>
+    <button type="button" role="tab" id="tab-theme" aria-controls="view-theme" data-tab="theme"><span class="tl">Thèmes</span><span class="count" id="thcount"></span></button>
+    <button type="button" role="tab" id="tab-cat" aria-controls="view-cat" data-tab="cat"><span class="tl">Catalogue</span><span class="count" id="catcount"></span></button>
+    <button type="button" role="tab" id="tab-acc" aria-controls="view-acc" data-tab="acc"><span class="tl">Accessoires</span><span class="count" id="acccount"></span></button>
   </div>
 
   <div class="cols" id="view-coloc" role="tabpanel" aria-labelledby="tab-coloc">
@@ -459,7 +460,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 2px dashed var(--rule
       <p class="hint" id="legend">En jaune : les préférences que plusieurs habitants ont en commun.</p>
     </div>
 
-    <div style="display:grid;gap:20px;min-width:0">
+    <div class="maincol">
       <section class="panel" aria-labelledby="h-cover">
         <div class="head"><h2 id="h-cover">Top 7 des meubles à poser</h2><p id="cover-sub"></p></div>
         <div class="efilter" id="efilter" role="group" aria-label="Filtrer par effet"></div>
@@ -492,9 +493,9 @@ footer { color: var(--muted); font-size: 13px; border-top: 2px dashed var(--rule
           <label class="lbl" for="hq" id="h-hsearch">Chercher un habitat</label>
           <input id="hq" type="search" placeholder="Habitat, Pokémon ou matériau…" autocomplete="off">
         </div>
-        <div style="display:grid;gap:8px"><span class="lbl">Région</span><div class="efilter" id="hzone" role="group" aria-label="Filtrer par région"></div></div>
-        <div style="display:grid;gap:8px"><span class="lbl">Avancement</span><div class="efilter" id="hstate" role="group" aria-label="Filtrer par avancement"></div></div>
-        <div style="display:grid;gap:8px"><span class="lbl">Foyer</span><div class="efilter" id="hfoyer" role="group" aria-label="Filtrer par foyer"></div></div>
+        <div class="fgroup"><span class="lbl">Région</span><div class="efilter" id="hzone" role="group" aria-label="Filtrer par région"></div></div>
+        <div class="fgroup"><span class="lbl">Avancement</span><div class="efilter" id="hstate" role="group" aria-label="Filtrer par avancement"></div></div>
+        <div class="fgroup"><span class="lbl">Foyer</span><div class="efilter" id="hfoyer" role="group" aria-label="Filtrer par foyer"></div></div>
       </section>
       <section class="panel progpanel" aria-labelledby="h-prog">
         <div class="head"><h2 id="h-prog">Ma progression</h2></div>
@@ -540,7 +541,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 2px dashed var(--rule
         <p class="hint">Ouvre un tiroir pour voir ses meubles. Ouvres-en plusieurs pour croiser les thèmes.</p>
       </section>
     </div>
-    <div style="display:grid;gap:20px;min-width:0">
+    <div class="maincol">
       <section class="panel" aria-labelledby="h-th">
         <div class="thhead" id="thhead"></div>
         <div class="filters" id="thfilters" hidden>
@@ -749,7 +750,7 @@ function renderMembers() {
     <div class="member">${av(m)}
       <div style="min-width:0"><div class="nm">${esc(PK[m][0])} <span class="num">${num(m)}</span> ${envTag(pkEnv[m], foyerEnvs(foyer).includes(OPP[pkEnv[m]]))}</div>
         <div class="chips">${pkCats[m].map(c => `<button type="button" class="chip${off.has(c) ? ' off' : counts.get(c) > 1 ? ' shared' : ''}" data-tog="${c}" aria-pressed="${!off.has(c)}" title="${off.has(c) ? 'Réactiver' : 'Ignorer'} cette préférence">${esc(catName(c))}</button>`).join('')}</div>${specLine(m)}${viaLine(m, 3)}<div class="via">Ville ${townSelect(m)}</div></div>
-      <button class="x" type="button" data-rm="${m}" aria-label="Retirer ${esc(PK[m][0])}">×</button>
+      <button class="x" type="button" data-rm="${m}" aria-label="Retirer ${esc(PK[m][0])}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>`).join('');
   $('legend').hidden = foyer.length < 2;
 }
@@ -1021,7 +1022,7 @@ function renderEvent() {
     const missing = ids.filter(i => !has(i)).length;
     return `<div class="etop"><h2 id="h-event">Événement en cours : ${esc(e.name)}</h2><span class="num">Jusqu'au ${frDate(e.to)}, ${left > 1 ? 'encore ' + left + ' jours' : left === 1 ? 'dernier jour demain' : 'dernier jour'}</span></div>
       <p>${esc(e.text)}${Object.keys(towns).length ? ` ${missing ? missing + ' Pokémon de l\'événement à accueillir.' : 'Tu les as tous !'}` : ''}</p>
-      <div class="epk">${ids.map(i => `<button type="button" data-add="${i}" data-stay="1" title="Ajouter au foyer">${av(i)}${esc(PK[i][0])}${has(i) ? ' ✓' : ''}</button>`).join('')}<button class="btn" type="button" data-event="${e.k}">Voir les habitats de l'événement</button></div>`;
+      <div class="epk">${ids.map(i => `<button type="button" data-add="${i}" data-stay="1" title="Ajouter au foyer">${av(i)}${esc(PK[i][0])}${has(i) ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">, déjà au foyer</span>' : ''}</button>`).join('')}<button class="btn" type="button" data-event="${e.k}">Voir les habitats de l'événement</button></div>`;
   }).join('') + (next ? `<div class="${cur.length ? 'next' : ''}">${cur.length ? '' : '<h2 id="h-event" style="margin-bottom:4px">Bientôt dans Pokopia</h2>'}<span style="font-size:13px">Le ${frDate(next.date)} : <b>${esc(next.name)}</b>. ${esc(next.text)}</span></div>` : '')
     + news.map((n, k) => `<div class="${cur.length || next || k ? 'next' : ''}"><div class="etop"><h2${cur.length || next || k ? '' : ' id="h-event"'}>${esc(n.name)} est sorti</h2><span class="newtag">Disponible depuis le ${frDate(n.date)}</span></div><p>${esc(n.text)}</p></div>`).join('');
 }
@@ -1062,7 +1063,7 @@ function renderThemes() {
   const order = CATS.map((_, c) => c).sort((a, b) => thSort ? CATS[b][1].length - CATS[a][1].length || catName(a).localeCompare(catName(b), 'fr') : catName(a).localeCompare(catName(b), 'fr'));
   const shown = order.filter(c => !f || norm(CATS[c][0]).includes(f) || thSel.includes(c));
   $('cabsub').textContent = f ? `${shown.length} sur ${CATS.length}` : `${CATS.length} thèmes`;
-  $('cabinet').innerHTML = shown.length ? shown.map(c => `<button type="button" class="drawer" data-th="${c}" aria-pressed="${thSel.includes(c)}"><span class="dk">${thParts(c)[0] || 'Thème'}</span><span class="dn">${esc(thParts(c)[1])}</span><span class="dc">${CATS[c][1].length} meuble${CATS[c][1].length > 1 ? 's' : ''}, ${CATS[c][2].length} Pokémon</span>${fc.get(c) ? `<span class="df">Foyer ${fc.get(c)}</span>` : '<span></span>'}</button>`).join('') : '<p class="empty" style="grid-column:1/-1;margin:0">Aucun thème ne correspond.</p>';
+  $('cabinet').innerHTML = shown.length ? shown.map(c => `<button type="button" class="drawer" data-th="${c}" aria-pressed="${thSel.includes(c)}"><span class="dn">${esc(thParts(c)[1])}</span><span class="dc">${CATS[c][1].length} meuble${CATS[c][1].length > 1 ? 's' : ''}, ${CATS[c][2].length} Pokémon</span>${fc.get(c) ? `<span class="df">Foyer ${fc.get(c)}</span>` : '<span></span>'}</button>`).join('') : '<p class="empty" style="grid-column:1/-1;margin:0">Aucun thème ne correspond.</p>';
 
   const head = $('thhead');
   $('thfilters').hidden = !thSel.length; $('fanpanel').hidden = !thSel.length;
@@ -1072,7 +1073,7 @@ function renderThemes() {
     $('fgrid').innerHTML = ''; $('thmore').hidden = true; return;
   }
   head.innerHTML = `<div class="head"><h2 id="h-th" class="thtitle">${esc(thSel.map(thName).join(' + '))}</h2><button class="btn ghost" type="button" data-thclear="1">Tout refermer</button></div>
-    ${thSel.length > 1 ? `<div class="thsel">${thSel.map(c => `<button type="button" data-th="${c}" aria-label="Refermer ${esc(thName(c))}">${esc(thName(c))}<span aria-hidden="true">×</span></button>`).join('')}</div>` : ''}`;
+    ${thSel.length > 1 ? `<div class="thsel">${thSel.map(c => `<button type="button" data-th="${c}" aria-label="Refermer ${esc(thName(c))}">${esc(thName(c))}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`).join('')}</div>` : ''}`;
   $('thmoderow').hidden = thSel.length < 2;
   $('thmode').innerHTML = ['Au moins un thème', 'Tous les thèmes à la fois'].map((l, v) => `<button type="button" data-thmode="${v}" aria-pressed="${thMode === v}">${l}</button>`).join('');
   $('theff').innerHTML = `<button type="button" data-theff="-1" aria-pressed="${thEff < 0}">Tous</button>` + EFF.map((n, e) => `<button type="button" data-theff="${e}" aria-pressed="${thEff === e}">${esc(n)}</button>`).join('');

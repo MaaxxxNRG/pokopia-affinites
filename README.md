@@ -4,6 +4,11 @@ Web app pour trouver les colocataires et les meubles qui plaisent à tout un foy
 
 En ligne : https://maaxxxnrg.github.io/pokopia-affinites/
 
+## Version 4.1
+
+- **Design nettoyé** : onglets sans numéros (« Mes Pokémon » ne passe plus sur deux lignes), en-tête réorganisé sur téléphone, tiroirs du casier sans le « Choses » répété, vraies icônes à la place des « × » et « ✓ ».
+- **Lisibilité** : bleu et sous-titre assombris pour un contraste suffisant, texte du bandeau limité en largeur, boutons « retirer » plus faciles à toucher, sélection et curseur aux couleurs de l'appli.
+
 ## Version 3.0
 
 - **Nouveau design** « atelier » : papier mastic, filets d'encre, Jost et Karla, aplats bleu, vermillon et jaune. Les onglets deviennent un index numéroté.

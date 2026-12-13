@@ -406,6 +406,30 @@ footer { color: var(--muted); font-size: 13px; border-top: 2px dashed var(--rule
   .btn, .drawer, .tabs button, .efilter button, .tcard, .mini { transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease; }
 }
 
+
+/* Mode photo stylée */
+.mainc { display: grid; gap: 18px; min-width: 0; align-content: start; }
+.photo { box-shadow: inset 0 6px 0 var(--lilac), 0 3px 0 var(--lift); }
+.phmodels { display: flex; flex-wrap: wrap; gap: 6px; }
+.phmodels:empty { display: none; }
+.phmodel { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 2px; border-radius: 999px; background: var(--lilac-soft); font-size: 14px; }
+.phmodel .av { width: 32px; height: 32px; border-width: 2px; box-shadow: none; }
+.phmodel .x { all: unset; cursor: pointer; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.phmodel .x:hover { background: var(--surface); }
+.phmodel .x:focus-visible { outline: 3px solid var(--blue); }
+.phout { display: grid; gap: 16px; }
+.phout:empty { display: none; }
+.phout h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.phout h3 .num { font-family: var(--f-body); font-weight: 700; font-size: 13px; }
+.phslots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.phslot { background: var(--well); border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; align-content: start; }
+.phslot .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 800; }
+.phacc { display: flex; flex-wrap: wrap; gap: 5px; }
+.phacc span { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 700; }
+.phacc span.solo { box-shadow: inset 0 0 0 2px var(--lilac); }
+.phacc img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; background: var(--well); }
+.phtips { margin: 0; padding: 12px 14px 12px 32px; background: var(--lilac-soft); border-radius: 16px; display: grid; gap: 4px; font-size: 14px; }
+.phempty { padding: 14px; border-radius: 16px; background: var(--well); color: var(--muted); }
 /* Liens vers les fiches */
 .nlink { all: unset; cursor: pointer; font-weight: 800; overflow-wrap: anywhere; text-decoration: underline dotted 2px; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .nlink:hover { text-decoration: underline solid 2px; text-decoration-color: var(--sec); }
@@ -468,7 +492,7 @@ html.sheet-open { overflow: hidden; }
         <h1>Affinités Pokopia</h1>
         <p class="lead">Les bons colocataires, les meubles qui plaisent à tous, les habitats à construire.</p>
       </div>
-      <div class="side-actions"><span class="ver">4.4</span><button class="btn themebtn" id="theme" type="button"></button></div>
+      <div class="side-actions"><span class="ver">4.5</span><button class="btn themebtn" id="theme" type="button"></button></div>
     </div>
     <div class="grass" aria-hidden="true"></div>
   </header>
@@ -646,10 +670,24 @@ html.sheet-open { overflow: hidden; }
         <p class="hint">Accessoires de Déclic déco : noms français de Pokébip et Pokékalos, styles relevés sur Serebii (« Beauté » est un nom provisoire, « Clever » n'a pas encore de nom français confirmé). Un accessoire qui plaît à un Pokémon augmente son confort, mais la liste des Pokémon qui aiment chaque accessoire n'est pas encore publiée.</p>
       </section>
     </div>
+    <div class="mainc">
+    <section class="panel photo" aria-labelledby="h-photo">
+      <div class="head"><h2 id="h-photo">Mode photo stylée</h2><p id="phsub"></p></div>
+      <p class="hint" style="margin:0">Choisis la tendance du moment chez Galcremie et, si tu veux, tes modèles : l'outil sort les accessoires par emplacement et les meubles qui collent au style.</p>
+      <div style="display:grid;gap:6px"><span class="lbl">Tendance</span><div class="efilter" id="phsty" role="group" aria-label="Choisir la tendance"></div></div>
+      <div class="search">
+        <label class="lbl" for="phq">Modèles (facultatif, 4 maximum)</label>
+        <input id="phq" type="search" placeholder="Ex. Évoli, Pikachu…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="phsugg">
+        <ul class="sugg" id="phsugg" role="listbox" hidden></ul>
+      </div>
+      <div class="phmodels" id="phmodels"></div>
+      <div class="phout" id="phout"></div>
+    </section>
     <section class="panel" aria-labelledby="h-acc">
       <div class="head"><h2 id="h-acc">Les accessoires</h2><p id="accsub"></p></div>
       <ul class="clist" id="alist"></ul>
     </section>
+    </div>
   </div>
 
   <section class="panel evdetail" id="evdetail" aria-labelledby="h-evd" hidden>
@@ -668,7 +706,7 @@ html.sheet-open { overflow: hidden; }
     </div>
   </dialog>
 
-  <footer>Version 4.4. Catalogue et Déclic déco : Serebii, Bulbapedia, Pokékalos, Pokodex et Khanlist. Préférences de Déclic déco et de Cadoizo, styles, kits et événement Cadoizo : Serebii, Pokébip, Pokékalos et Pokopiadex. Spécialités : Pokébip et Poképédia. Événements : sites officiels relayés par Gameblog et Pokékalos. Habitats, matériaux, thèmes de meubles et Pokémon attirés : textes officiels du jeu (dépôt PokoHex) et base de données Pokopia de Xzonn, recoupés avec Pokébip et Gamosaurus.</footer>
+  <footer>Version 4.5. Catalogue et Déclic déco : Serebii, Bulbapedia, Pokékalos, Pokodex et Khanlist. Préférences de Déclic déco et de Cadoizo, styles, kits et événement Cadoizo : Serebii, Pokébip, Pokékalos et Pokopiadex. Spécialités : Pokébip et Poképédia. Événements : sites officiels relayés par Gameblog et Pokékalos. Habitats, matériaux, thèmes de meubles et Pokémon attirés : textes officiels du jeu (dépôt PokoHex) et base de données Pokopia de Xzonn, recoupés avec Pokébip et Gamosaurus.</footer>
 </div>
 
 <script>
@@ -1279,6 +1317,66 @@ document.addEventListener('click', e => {
 /* ---- fin accessoires ---- */
 
 
+/* ---- mode photo stylée ---- */
+let phSty = -1, phModels = [], phMore = 0, phAct = -1, phList = [];
+try { const o = JSON.parse(localStorage.getItem('affinites-photo-v1') || 'null'); if (o) { if (STYN[o.s]) phSty = o.s; if (Array.isArray(o.m)) phModels = o.m.filter(i => PK[i]).slice(0, 4); } } catch (e) {}
+const savePh = () => { try { localStorage.setItem('affinites-photo-v1', JSON.stringify({ s: phSty, m: phModels })); } catch (e) {} };
+const nbits = m => { let n = 0; while (m) { n += m & 1; m >>= 1; } return n; };
+function renderPhoto() {
+  $('phsty').innerHTML = STYN.map((st, k) => `<button type="button" data-phsty="${k}" aria-pressed="${phSty === k}">${esc(st[0])}</button>`).join('');
+  $('phmodels').innerHTML = phModels.map(i => `<span class="phmodel">${av(i)}<button type="button" class="nlink" data-pk="${i}">${esc(PK[i][0])}</button><button type="button" class="x" data-phrm="${i}" aria-label="Retirer ${esc(PK[i][0])} des modèles"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join('');
+  const out = $('phout');
+  if (phSty < 0) { $('phsub').textContent = ''; out.innerHTML = '<div class="phempty">Choisis une tendance pour voir ta sélection.</div>'; return; }
+  const bit = 1 << phSty, A = DATA.acc || [];
+  const accs = A.filter(x => (x[4] || 0) & bit);
+  const slots = DATA.aslots.map((s, k) => ({ s, l: accs.filter(x => x[2] === k).sort((p, q) => nbits(p[4]) - nbits(q[4]) || p[0].localeCompare(q[0], 'fr')) })).filter(x => x.l.length);
+  const mset = phModels;
+  const furn = OBJS.map((_, o) => o).filter(o => ((DATA.ostyle || [])[o] || 0) & bit)
+    .map(o => ({ o, fans: mset.filter(m => pkObjs[m].has(o)) }))
+    .sort((p, q) => q.fans.length - p.fans.length || nbits(DATA.ostyle[p.o]) - nbits(DATA.ostyle[q.o]) || OBJS[p.o][0].localeCompare(OBJS[q.o][0], 'fr'));
+  const liked = furn.filter(x => x.fans.length).length;
+  const shown = 24 * (phMore + 1);
+  const name = esc(STYN[phSty][0]);
+  $('phsub').textContent = `${accs.length} accessoires, ${furn.length} meubles`;
+  out.innerHTML = `<div><h3>Accessoires « ${name} » <span class="num">${accs.length}, rangés par emplacement</span></h3>
+      <p class="hint" style="margin:4px 0 8px">Mets-en un par emplacement, sans qu'ils se chevauchent. Entourés : ceux qui n'ont que ce style.</p>
+      <div class="phslots">${slots.map(x => `<div class="phslot"><div class="top"><span>${esc(x.s)}</span><span class="num">${x.l.length}</span></div><div class="phacc">${x.l.map(c => `<span class="${nbits(c[4]) === 1 ? 'solo' : ''}">${DATA.aimg && DATA.aimg[c[1]] ? `<img src="${DATA.aimg[c[1]]}" alt="" width="26" height="26">` : ''}${esc(c[0])}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div><h3>Meubles « ${name} » <span class="num">${furn.length}${mset.length ? `, dont ${liked} aimés par tes modèles` : ''}</span></h3>
+      <p class="hint" style="margin:4px 0 8px">${mset.length ? 'En jaune : ceux que tes modèles aiment aussi, ils passent en premier.' : 'Ajoute tes modèles pour faire remonter les meubles qu\'ils aiment.'} Touche un meuble pour voir comment l'obtenir.</p>
+      <ul class="sgrid">${furn.slice(0, shown).map(x => objRow(x.o, x.fans.length ? 'Aimé par ' + x.fans.map(m => esc(PK[m][0])).join(', ') : '', x.fans.length ? 'hit' : '').replace('data-sobj', 'data-obj').replace('data-sobj', 'data-obj')).join('')}</ul>
+      ${furn.length > shown ? `<button class="btn" type="button" data-phmore="1" style="margin-top:8px">Afficher plus (${furn.length - shown})</button>` : ''}</div>
+    <ul class="phtips">
+      <li>Les accessoires des modèles pèsent le plus dans la note.</li>
+      <li>Un même meuble posé plusieurs fois ne compte qu'une fois : varie.</li>
+      <li>Le fond d'écran, le cadre et les autocollants comptent aussi.</li>
+      <li>La peinture et les motifs peuvent ajouter un style à un meuble.</li>
+    </ul>`;
+}
+function phSugg() {
+  phList = search($('phq').value, phModels).slice(0, 8);
+  const s = $('phsugg');
+  if (!phList.length || phModels.length >= 4) { s.hidden = true; $('phq').setAttribute('aria-expanded', 'false'); return; }
+  s.innerHTML = phList.map((i, k) => `<li role="option"><button type="button" data-phadd="${i}" aria-selected="${k === phAct}">${av(i)}<span>${esc(PK[i][0])}</span><span class="num">${num(i)}</span></button></li>`).join('');
+  s.hidden = false; $('phq').setAttribute('aria-expanded', 'true');
+}
+const phHide = () => { $('phsugg').hidden = true; $('phq').setAttribute('aria-expanded', 'false'); phAct = -1; };
+function phAdd(i) { if (!phModels.includes(i) && phModels.length < 4) phModels.push(i); $('phq').value = ''; phHide(); phMore = 0; savePh(); renderPhoto(); }
+$('phq').addEventListener('input', () => { phAct = -1; phSugg(); });
+$('phq').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' && phList.length) { e.preventDefault(); phAct = (phAct + 1) % phList.length; phSugg(); }
+  else if (e.key === 'ArrowUp' && phList.length) { e.preventDefault(); phAct = (phAct - 1 + phList.length) % phList.length; phSugg(); }
+  else if (e.key === 'Enter' && phList.length && !$('phsugg').hidden) { e.preventDefault(); phAdd(phList[Math.max(phAct, 0)]); }
+  else if (e.key === 'Escape') phHide();
+});
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-phsty]'); if (s) { const k = +s.dataset.phsty; phSty = phSty === k ? -1 : k; phMore = 0; savePh(); renderPhoto(); return; }
+  const ad = e.target.closest('[data-phadd]'); if (ad) { phAdd(+ad.dataset.phadd); return; }
+  const rm = e.target.closest('[data-phrm]'); if (rm) { phModels = phModels.filter(i => i !== +rm.dataset.phrm); phMore = 0; savePh(); renderPhoto(); return; }
+  const mo = e.target.closest('[data-phmore]'); if (mo) { phMore++; renderPhoto(); return; }
+  if (!e.target.closest('.photo .search')) phHide();
+});
+/* ---- fin mode photo stylée ---- */
+
 /* ---- fiches Pokémon et meubles ---- */
 const sheet = $('sheet');
 let sheetStack = [], sheetHist = false, sheetAfter = null, sheetMore = 0;
@@ -1364,7 +1462,7 @@ document.addEventListener('click', e => {
 });
 /* ---- fin fiches ---- */
 
-function render() { renderCat(); renderAcc(); $('foycount').textContent = foyer.length ? foyer.length + ' au foyer' : 'Foyer vide'; renderThemes(); renderEvent(); renderMons(); renderCandFilters(); renderHabs(); renderMembers(); renderEnv(); renderEnvMode(); renderPrefs(); renderEff(); renderCover(); renderFur(); renderCands(); save(); if (sheetStack.length) renderSheet(); }
+function render() { renderCat(); renderAcc(); renderPhoto(); $('foycount').textContent = foyer.length ? foyer.length + ' au foyer' : 'Foyer vide'; renderThemes(); renderEvent(); renderMons(); renderCandFilters(); renderHabs(); renderMembers(); renderEnv(); renderEnvMode(); renderPrefs(); renderEff(); renderCover(); renderFur(); renderCands(); save(); if (sheetStack.length) renderSheet(); }
 
 function add(i) { if (NOFOYER.has(i)) return; if (!foyer.includes(i)) foyer.push(i); shownCand = 12; shownFur = 15; $('q').value = ''; hideSugg(); render(); }
 

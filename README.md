@@ -4,6 +4,13 @@ Web app pour trouver les colocataires et les meubles qui plaisent à tout un foy
 
 En ligne : https://maaxxxnrg.github.io/pokopia-affinites/
 
+## Version 4.6
+
+- **Mode photo stylée** : pour chaque tendance, les papiers peints (rangés en murs, sols et motifs), les cadres photo et les peintures qui collent au style. Le papier peint posé sur la scène compte dans la note, pas un mur construit en blocs.
+- Les cinq tendances ont leur nom français : Beauté, Intelligence (ex-« Clever »), Charisme, Mignon, Robustesse. C'est Starmilly qui annonce la tendance.
+
+Données des tendances : Serebii, recoupées avec Pokodex ; noms français des papiers peints d'Eternia et de Pokékalos, en italique quand ils ne sont pas encore confirmés.
+
 ## Version 4.1
 
 - **Design nettoyé** : onglets sans numéros (« Mes Pokémon » ne passe plus sur deux lignes), en-tête réorganisé sur téléphone, tiroirs du casier sans le « Choses » répété, vraies icônes à la place des « × » et « ✓ ».
